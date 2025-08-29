@@ -63,3 +63,37 @@ for (const callButton of callButtons) {
         `)
     })
 }
+// copy count functionality
+function copyHandler(number){
+  console.log(number)
+  navigator.clipboard.writeText(number)
+  alert(`Successfully copied: ${number}`)
+  copyCounters++;
+  copyCounter.innerText = copyCounters
+}
+
+
+function clearHandler(){
+     while(cardContainer.firstChild){
+        cardContainer.removeChild(cardContainer.firstChild) }
+        
+}
+
+const langEnglishTitle = document.querySelector(".langEnglishTitle")
+const langBanglaTitle = document.querySelector(".langBanglaTitle")
+
+// language system
+function translateHandler(e){
+    const langValue = document.getElementById("lang").value
+    // console.log(e.terget.lang.value)
+    console.log(langValue)
+    if(langValue === "Bangla"){
+        langBanglaTitle.classList.remove("hidden")
+         langEnglishTitle.classList.add("hidden")
+    }
+     else{
+        langBanglaTitle.classList.add("hidden")
+         langEnglishTitle.classList.remove("hidden")
+     }
+    
+}
